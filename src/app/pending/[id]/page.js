@@ -40,7 +40,7 @@ export default function PendingPage() {
 
     // Listen for progress events
     const cleanup = wsClient.onProgress(briefId, (event) => {
-      console.log("Progress event:", event);
+      // console.log("Progress event:", event);
       setProgress(event.progress);
       setMessage(event.message);
       setIsConnected(wsClient.isConnected());

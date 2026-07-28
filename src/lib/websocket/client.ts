@@ -32,11 +32,11 @@ class WebSocketClient {
    */
   connect(): void {
     if (this.socket?.connected) {
-      console.log("WebSocket already connected");
+      // console.log("WebSocket already connected");
       return;
     }
 
-    console.log("Connecting to WebSocket server...");
+    // console.log("Connecting to WebSocket server...");
 
     this.socket = io(WS_URL, {
       transports: ["websocket", "polling"],
@@ -97,7 +97,7 @@ class WebSocketClient {
 
     // Subscribe to socket event
     this.socket?.on(eventName, (event: ProgressEvent) => {
-      console.log(`Progress event received for ${briefId}:`, event);
+      // console.log(`Progress event received for ${briefId}:`, event);
       listener(event);
     });
 

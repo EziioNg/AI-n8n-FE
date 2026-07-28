@@ -53,7 +53,7 @@ export default function PendingPage() {
       return;
     }
 
-    console.log("Progression page mounted");
+    // console.log("Progression page mounted");
     // Read DTO from sessionStorage
     const storedBrief = sessionStorage.getItem("pendingBrief");
     if (!storedBrief) {
@@ -69,11 +69,11 @@ export default function PendingPage() {
     }
 
     const socketId = briefDto.socketId;
-    console.log("Progression page: socketId from sessionStorage:", socketId);
+    // console.log("Progression page: socketId from sessionStorage:", socketId);
 
     // Ensure WebSocket is connected
     if (!wsClient.isConnected()) {
-      console.log("Connecting WebSocket...");
+      // console.log("Connecting WebSocket...");
       wsClient.connect();
     }
 
@@ -82,13 +82,13 @@ export default function PendingPage() {
     // Subscribe to progress events immediately (before HTTP request)
     // Backend emits to this socket only, so no filtering needed
     const cleanup = wsClient.onProgress("progress", (event) => {
-      console.log("Progress event received:", event);
-      console.log(
-        "Updating React state - progress:",
-        event.progress,
-        "message:",
-        event.message,
-      );
+      // console.log("Progress event received:", event);
+      // console.log(
+      //   "Updating React state - progress:",
+      //   event.progress,
+      //   "message:",
+      //   event.message,
+      // );
 
       // Update UI immediately - no briefId filtering needed
       // Backend already targets this socket via socketId
@@ -103,39 +103,39 @@ export default function PendingPage() {
       );
       setCurrentStep(stepIndex);
 
-      console.log("React state updated - currentStep:", stepIndex);
+      // console.log("React state updated - currentStep:", stepIndex);
 
       // Redirect to result page when 100% complete
       if (event.progress === 100) {
         setTimeout(() => {
-          console.log(
-            "Progress 100% reached, redirecting to result page with briefId:",
-            event.briefId,
-          );
+          // console.log(
+          //   "Progress 100% reached, redirecting to result page with briefId:",
+          //   event.briefId,
+          // );
           sessionStorage.removeItem("pendingBrief");
           router.push(`/result/${event.briefId}`);
         }, 1000);
       }
     });
 
-    console.log("WebSocket listener registered");
+    // console.log("WebSocket listener registered");
 
     // Call API to create brief (only once)
     const createBriefAsync = async () => {
       if (hasStartedRequest.current) {
-        console.log("HTTP request already started, skipping duplicate");
+        // console.log("HTTP request already started, skipping duplicate");
         return;
       }
       hasStartedRequest.current = true;
 
       try {
         setMessage("Sending request to backend...");
-        console.log("HTTP request started with socketId:", socketId);
+        // console.log("HTTP request started with socketId:", socketId);
         const result = await createBrief(briefDto);
 
         // Get briefId from response (for redirect only)
         const newBriefId = result.id;
-        console.log("HTTP response received, briefId:", newBriefId);
+        // console.log("HTTP response received, briefId:", newBriefId);
         setBriefId(newBriefId);
 
         setMessage("Brief created, waiting for progress updates...");
@@ -149,9 +149,9 @@ export default function PendingPage() {
 
     // Cleanup on unmount
     return () => {
-      console.log(
-        "Progression page unmounting, cleaning up WebSocket listener",
-      );
+      // console.log(
+      //   "Progression page unmounting, cleaning up WebSocket listener",
+      // );
       cleanup();
     };
   }, [router]);

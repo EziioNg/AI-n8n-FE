@@ -326,16 +326,16 @@ export default function ResultDetail({ params }) {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    console.log("Result page mounted, fetching content for briefId:", id);
+    // console.log("Result page mounted, fetching content for briefId:", id);
     const fetchContent = async () => {
       try {
-        console.log("API call: GET /content/", id);
+        // console.log("API call: GET /content/", id);
         const data = await getContent(id);
-        console.log("API response received:", data);
+        // console.log("API response received:", data);
         setResult(data);
         setLoading(false);
       } catch (err) {
-        console.error("API error:", err);
+        // console.error("API error:", err);
         setError(err.message || "Failed to load content");
         setLoading(false);
       }

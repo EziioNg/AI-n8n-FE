@@ -60,7 +60,7 @@ export default function LoginPage() {
     setApiError("");
 
     try {
-      console.log("login info: ", formData);
+      // console.log("login info: ", formData);
       await login(formData);
       router.push("/");
     } catch (error) {

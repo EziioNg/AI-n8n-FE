@@ -176,7 +176,7 @@ export default function CreateBrief() {
     const waitForConnection = () => {
       if (wsClient.isConnected()) {
         const socketId = wsClient.getSocketId();
-        console.log("WebSocket connected, socketId:", socketId);
+        // console.log("WebSocket connected, socketId:", socketId);
 
         // Map form to backend DTO
         const briefDto = {
@@ -196,7 +196,7 @@ export default function CreateBrief() {
           socketId: socketId,
         };
 
-        console.log("brief DTO with socketId:", briefDto);
+        // console.log("brief DTO with socketId:", briefDto);
 
         // Store DTO in sessionStorage for Progression page
         try {

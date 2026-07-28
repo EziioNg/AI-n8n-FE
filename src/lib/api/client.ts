@@ -4,7 +4,8 @@
  * Base URL for the NestJS backend
  * TODO: Move to environment variable when .env support is added
  */
-const API_BASE_URL = "http://localhost:3001/api";
+// const API_BASE_URL = "http://localhost:3001/api";
+const API_BASE_URL = "https://ai-n8n-be.onrender.com/api";
 
 /**
  * Generic API error class

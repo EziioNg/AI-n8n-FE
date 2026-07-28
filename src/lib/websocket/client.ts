@@ -8,7 +8,8 @@
 import { io, Socket } from "socket.io-client";
 
 // WebSocket URL - matches backend API base URL with ws:// protocol
-const WS_URL = "http://localhost:3001";
+// const WS_URL = "http://localhost:3001";
+const WS_URL = "https://ai-n8n-be.onrender.com";
 
 export interface ProgressEvent {
   briefId: string;

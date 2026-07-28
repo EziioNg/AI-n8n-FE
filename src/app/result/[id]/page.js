@@ -465,6 +465,56 @@ export default function ResultDetail({ params }) {
     return true;
   };
 
+  const handleExportJson = () => {
+    if (!result || !result.content) return;
+
+    const exportData = {
+      metadata: {
+        exportedAt: new Date().toISOString(),
+        formatVersion: "1.0",
+      },
+      brief: {
+        id: result.id,
+        briefId: result.briefId,
+        gameName: result.gameName,
+        genre: result.genre,
+        platforms: result.platforms,
+        status: result.status,
+        createdAt: result.createdAt,
+        campaignType: result.campaignType,
+        completedAt: result.completedAt,
+      },
+      content: {
+        adCopy: result.content.adCopy || [],
+        socialPosts: result.content.socialPosts || [],
+        blogArticle: result.content.blogArticle || null,
+        emailCopy: result.content.emailCopy || null,
+        videoScript: result.content.videoScript || null,
+      },
+    };
+
+    const jsonString = JSON.stringify(exportData, null, 2);
+    const blob = new Blob([jsonString], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+
+    const sanitizedGameName = result.gameName
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "");
+    const filename = sanitizedGameName
+      ? `${sanitizedGameName}-content.json`
+      : "game-content.json";
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="animate-fade-in space-y-6">
       {/* Header */}
@@ -515,15 +565,7 @@ export default function ResultDetail({ params }) {
             </div>
 
             <div className="flex items-center gap-2">
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => router.push("/pending")}
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-                Regenerate All
-              </Button>
-              <Button variant="ghost" size="sm">
+              <Button variant="secondary" size="sm" onClick={handleExportJson}>
                 <Download className="w-3.5 h-3.5" />
                 Export
               </Button>
